@@ -59,7 +59,7 @@ janthoma-website/
 In your terminal, navigate to this project folder:
 
 ```bash
-cd /Users/janthoma/.gemini/antigravity/scratch/janthoma-website
+cd /Users/janthoma/Documents/Projekte/personal_website
 ```
 
 Create a new repository on [GitHub](https://github.com/new). You can name it either:
@@ -133,7 +133,7 @@ Host: www    Type: CNAME    Value: <YOUR_GITHUB_USERNAME>.github.io.
 To test or preview the website locally on your computer:
 
 ```bash
-cd /Users/janthoma/.gemini/antigravity/scratch/janthoma-website
+cd /Users/janthoma/Documents/Projekte/personal_website
 python3 -m http.server 8000
 ```
 
