@@ -1,6 +1,6 @@
-# Academic service, shown as cards, most recent first (by the latest year). Consecutive years are shown as a range (2019–2024).
+# Academic service, shown as a list, most recent first (by the latest year). Consecutive years are shown as a range (2019–2024).
 # role: pc | reviewer | subreviewer | artifact | organizer | chair | editor | other
-# label: optional, overrides the role name shown on the card (e.g. "Session chair")
+# label: optional, overrides the role name shown in the list (e.g. "Session chair")
 
 - id: ches-pc
   role: pc
