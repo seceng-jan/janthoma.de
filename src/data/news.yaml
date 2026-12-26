@@ -1,0 +1,21 @@
+# Short news items for the home page (order does not matter). Markdown links are allowed.
+
+- id: n-2026-rotten-cheris
+  date: 2026-11-26
+  text: "New preprint: [*Rotten CHERIs – A Comprehensive Study of Faults in CHERI RISC-V*](https://eprint.iacr.org/2026/3063), the first fault analysis of CHERI on RISC-V."
+
+- id: n-2026-cheritech
+  date: 2026-11-13
+  text: "Talk at CHERITech'26 in Munich on fault injection attacks against CHERI capabilities ([recording](https://www.youtube.com/watch?v=AeBO5WsYmV4))."
+
+- id: n-2025-acsac
+  date: 2025-12-08
+  text: "Our paper *Revisiting Prime+Prune+Probe: Pitfalls and Remedies* appears at ACSAC 2025."
+
+- id: n-2025-codasip
+  date: 2025-10-01
+  text: "I joined Codasip as Security Architect, working on the security of RISC-V cores."
+
+- id: n-2025-ches
+  date: 2025-09-16
+  text: "Presented *KeyVisor* at CHES 2025 in Kuala Lumpur ([recording](https://youtu.be/N3C2YEAz2I8?t=3004)) and chaired the session Microarchitectural Security III."

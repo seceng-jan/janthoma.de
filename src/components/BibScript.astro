@@ -1,0 +1,21 @@
+<script>
+  // BibTeX toggles and copy buttons in publication lists.
+  document.addEventListener('click', async (e) => {
+    const t = e.target as HTMLElement;
+    const toggle = t.closest<HTMLButtonElement>('[data-bib]');
+    if (toggle) {
+      const box = document.getElementById(toggle.getAttribute('aria-controls')!)!;
+      const open = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.setAttribute('aria-expanded', String(open));
+      box.hidden = !open;
+      return;
+    }
+    const copy = t.closest<HTMLButtonElement>('[data-copy]');
+    if (copy) {
+      const text = copy.parentElement!.querySelector('code')!.textContent ?? '';
+      try { await navigator.clipboard.writeText(text); copy.textContent = 'Copied'; }
+      catch { copy.textContent = 'Select & copy'; }
+      setTimeout(() => (copy.textContent = 'Copy'), 1600);
+    }
+  });
+</script>

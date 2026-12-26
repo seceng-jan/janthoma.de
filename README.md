@@ -1,155 +1,59 @@
-# Academic Personal Website for Dr.-Ing. Jan Philipp Thoma
+# janthoma.de
 
-> High-performance, modern, and responsive academic website promoting research in computer systems, microarchitectural security, CPU design, and hardware cryptography. Ready for one-click deployment on **GitHub Pages** with custom domain **`janthoma.de`**.
+Personal academic website: a single page (About, Publications, Talks & Media, Service). Static site built with [Astro](https://astro.build) and published on
+**GitHub Pages** by GitHub Actions. Publications come from **dblp**; everything else is in small
+YAML/JSON files under `src/data/`.
 
----
+## What to edit
 
-## 🚀 Features
+| File | Content |
+|---|---|
+| `src/data/site.json` | Name, position, affiliation, email, research interests, profile links, imprint address |
+| `src/data/bio.md` | Biography on the home page (Markdown) |
+| `src/assets/portrait.jpg` | Portrait photo (optional; `.png`/`.webp` also work). Without it, initials are shown. |
+| `src/data/news.yaml` | News items on the home page |
+| `src/data/talks.yaml` | Talks (`kind`: invited, conference, seminar, keynote, panel, other) |
+| `src/data/podcasts.yaml` | Podcasts, interviews and other media |
+| `src/data/service.yaml` | Academic service (`role`: pc, reviewer, subreviewer, artifact, organizer, chair, editor, other) |
+| `src/data/publications.yaml` | Additions to dblp per paper: `award`, extra `links` (PDF, code, slides), `hidden`, `preprintOf` |
+| `src/data/publications.json` | **Written by `npm run dblp`.** Do not edit by hand. |
 
-- **⚡ Zero Build Dependencies**: Built with clean, semantic HTML5, modern CSS3 variables, and lightweight vanilla JavaScript. No node modules, no webpack, no fragile static-site generator configurations.
-- **🌓 Dark & Light Modes**: Seamless theme switcher honoring system preference (`prefers-color-scheme`) and saving user preferences in `localStorage`.
-- **🔍 Real-Time Publication Search & Filtering**:
-  - Live search across titles, co-authors, venues, years, abstracts, and tags.
-  - Category filter pills: *Featured*, *Microarchitecture & Caches*, *Spectre & Transient Execution*, *Hardware Cryptography & PQC*, *ISA Extensions*.
-- **📚 100% Complete Publication List**:
-  - Automatically assembled from DBLP (`https://dblp.org/pid/271/4264.html`).
-  - One-click copyable BibTeX snippets with copy-to-clipboard toast feedback.
-  - Expandable abstracts for all papers.
-  - Direct links to DBLP and official publisher DOIs.
-  - Downloadable raw BibTeX file (`publications.bib`).
-- **🎓 Ph.D. Dissertation Spotlight**: Features doctoral thesis *"Hardware Designs for Secure Microarchitectures"* (Ruhr-Universität Bochum, supervised by Prof. Dr.-Ing. Tim Güneysu, examined with Prof. Dr. Yuval Yarom and Prof. Dr. Daniel Gruss).
-- **🌐 GitHub Pages & Custom Domain Ready**:
-  - `CNAME` file pre-configured for `janthoma.de`.
-  - `.nojekyll` file included to prevent Jekyll build bypasses.
-  - Automated deployment workflow via GitHub Actions (`.github/workflows/deploy.yml`) or direct branch deployment.
-  - SEO-ready metadata, Open Graph preview tags, and Schema.org JSON-LD structured data.
+Each YAML entry needs a unique `id`. Links are written as `{ label: Slides, href: "https://…" }`.
 
----
+## Publications from dblp
 
-## 📁 Repository Structure
+`scripts/fetch-dblp.mjs` queries the official dblp SPARQL endpoint (`sparql.dblp.org`) for the
+dblp person id in `site.json` and writes `src/data/publications.json`. (dblp's normal HTML/XML/BibTeX
+pages sit behind a bot challenge, so they cannot be fetched by scripts.)
 
-```text
-janthoma-website/
-├── .github/
-│   └── workflows/
-│       └── deploy.yml          # Automated GitHub Actions Pages deployment
-├── assets/
-│   ├── css/
-│   │   └── style.css           # Modern academic stylesheet with dark/light theme
-│   ├── js/
-│   │   └── main.js             # Filter, search, BibTeX copy, theme logic
-│   └── images/
-│       ├── avatar.svg          # Stylized silicon / microchip profile graphic
-│       └── favicon.svg         # Clean browser tab favicon
-├── CNAME                       # Domain declaration: janthoma.de
-├── .nojekyll                   # Bypasses Jekyll on GitHub Pages
-├── index.html                  # Main academic portfolio page
-├── publications.bib            # Full BibTeX database of all publications
-├── robots.txt                  # Search engine crawling rules
-├── sitemap.xml                 # XML sitemap for Google Scholar & search engines
-└── README.md                   # This documentation guide
-```
+- The `tsg` server runs it **once a week** (Mondays 05:15) through `scripts/update-publications.sh`.
+  If the publications changed, it pushes the new file, and that push publishes the site.
+- If dblp is unreachable or returns fewer papers than before, nothing is pushed.
+  Log on the server: `~/janthoma-website.log`.
+- arXiv/ePrint versions of a published paper are attached to it as a link when the titles match.
+  If the titles differ, set `preprintOf: <key of the published paper>` in `publications.yaml`.
+- Short venue names (badges) are mapped in `src/lib/publications.ts` (`VENUES`). New venues are shown
+  as dblp writes them until you add them there.
+- `/publications.bib` serves all entries as BibTeX; each paper also has a BibTeX button.
 
----
-
-## 🚢 Quick Deployment to GitHub Pages
-
-### Step 1: Initialize Git and Push to GitHub
-
-In your terminal, navigate to this project folder:
+## Working locally
 
 ```bash
-cd /Users/janthoma/Documents/Projekte/personal_website
+npm install
+npm run dblp       # refresh publications (optional)
+npm run dev        # http://localhost:4321
+npm run build      # build into dist/
+npx astro check    # type check
 ```
 
-Create a new repository on [GitHub](https://github.com/new). You can name it either:
-- **`jan-thoma.github.io`** (standard user/organization site), or
-- **`janthoma.de`** (custom repo name).
+## Going live
 
-Then connect and push:
-
-```bash
-# Initialize git if not already initialized
-git init -b main
-git add .
-git commit -m "Initial commit: Academic website for Dr.-Ing. Jan Philipp Thoma"
-
-# Link to your GitHub repository (replace with your GitHub username)
-git remote add origin https://github.com/<YOUR_GITHUB_USERNAME>/<YOUR_REPO_NAME>.git
-
-# Push to GitHub
-git push -u origin main
-```
-
----
-
-### Step 2: Configure GitHub Pages Settings
-
-1. On GitHub, navigate to your repository's **Settings** tab.
-2. In the left sidebar, click **Pages** (under the "Code and automation" section).
-3. Under **Build and deployment**:
-   - **Option A (Recommended with GitHub Actions):**
-     - Source: Select **GitHub Actions**. (The `.github/workflows/deploy.yml` will automatically deploy on every push).
-   - **Option B (Direct Branch Deployment):**
-     - Source: Select **Deploy from a branch**.
-     - Branch: Select **`main`** / Folder: **`/ (root)`**. Click **Save**.
-4. Under **Custom domain**:
-   - Verify that **`janthoma.de`** is populated (GitHub automatically detects it from the `CNAME` file).
-   - Check the box **"Enforce HTTPS"** (GitHub will provision a free Let's Encrypt TLS certificate; this may take a few minutes after DNS propagates).
-
----
-
-### Step 3: Configure DNS for `janthoma.de`
-
-Log in to your domain registrar / DNS provider for `janthoma.de` and add the standard GitHub Pages records:
-
-#### 1. Apex Domain (A Records)
-Add four **A** records for `@` (or `janthoma.de`):
-```text
-Host: @    Type: A    Value: 185.199.108.153
-Host: @    Type: A    Value: 185.199.109.153
-Host: @    Type: A    Value: 185.199.110.153
-Host: @    Type: A    Value: 185.199.111.153
-```
-
-*(Optional) IPv6 (AAAA Records):*
-```text
-Host: @    Type: AAAA   Value: 2606:50c0:8000::153
-Host: @    Type: AAAA   Value: 2606:50c0:8001::153
-Host: @    Type: AAAA   Value: 2606:50c0:8002::153
-Host: @    Type: AAAA   Value: 2606:50c0:8003::153
-```
-
-#### 2. Subdomain `www` (CNAME Record)
-Add a **CNAME** record to redirect `www.janthoma.de` to your GitHub Pages:
-```text
-Host: www    Type: CNAME    Value: <YOUR_GITHUB_USERNAME>.github.io.
-```
-
----
-
-## 💻 Local Preview
-
-To test or preview the website locally on your computer:
-
-```bash
-cd /Users/janthoma/Documents/Projekte/personal_website
-python3 -m http.server 8000
-```
-
-Then open your browser to [http://localhost:8000](http://localhost:8000).
-
----
-
-## ✏️ Customization & Updates
-
-- **Adding a Photo / Headshot:**
-  Place your photo (e.g. `profile.jpg`) into `assets/images/` and update line 133 in `index.html`:
-  ```html
-  <img src="assets/images/profile.jpg" alt="Jan Philipp Thoma" class="avatar-image">
-  ```
-- **Adding a New Publication:**
-  1. Add a new `<article class="publication-card" ...>` block in `index.html`.
-  2. Add the corresponding BibTeX entry in `publications.bib`.
-- **Updating Links or Profiles:**
-  All contact and social links (DBLP, GitHub, Scholar, Email) are prominently accessible in the Hero section and the Contact section in `index.html`.
+1. Push to a GitHub repository. Settings → Pages → Source: **GitHub Actions**.
+2. Settings → Pages → Custom domain: `janthoma.de`. Once DNS works, **Enforce HTTPS**.
+3. DNS for `janthoma.de`: `A` records → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`,
+   `185.199.111.153`; replace or remove any old `AAAA` record; `www` → `CNAME <owner>.github.io.`
+   Leave mail records (MX/SPF/DKIM) untouched.
+4. Weekly dblp update: `ssh tsg bash -s -- <owner>/<repo> < scripts/setup-server.sh`. The first run
+   prints a deploy key; add it to the repository with write access and run the command again.
+5. To test under another address first, set the repository variable `SITE_URL`. Any host other than
+   `janthoma.de` is marked `noindex` and gets a `robots.txt` that blocks crawlers.

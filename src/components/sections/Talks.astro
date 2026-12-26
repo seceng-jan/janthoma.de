@@ -1,0 +1,57 @@
+---
+import { getCollection } from 'astro:content';
+import { monthYear, isoDate } from '../../lib/md';
+
+const talks = (await getCollection('talks')).map((t) => t.data).sort((a, b) => +b.date - +a.date);
+const podcasts = (await getCollection('podcasts')).map((p) => p.data).sort((a, b) => +b.date - +a.date);
+const KIND = { invited: 'Invited talk', keynote: 'Keynote', conference: 'Conference talk', workshop: 'Workshop talk', seminar: 'Seminar', panel: 'Panel', other: 'Talk' } as const;
+---
+<section id="talks" class="wrap block" data-section>
+    <header class="block-head">
+      <h2>Talks &amp; Media</h2>
+      <p>Invited talks, conference presentations, podcasts and interviews.</p>
+    </header>
+
+    <div class="section">
+      <div class="section-head"><h3>Talks</h3><span class="muted small">{talks.length}</span></div>
+      <ul class="dated">
+        {talks.map((t) => (
+          <li>
+            <time datetime={isoDate(t.date)}>{monthYear(t.date)}</time>
+            <div>
+              <h3>{t.title}</h3>
+              <p>{t.event}{t.location && <span class="muted"> · {t.location}</span>}</p>
+              <ul class="chips">
+                <li><span class="badge">{KIND[t.kind]}</span></li>
+                {t.links.map((l) => <li><a class="chip" href={l.href} rel="noopener">{l.label}</a></li>)}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    {podcasts.length > 0 && (
+      <div class="section" id="podcasts">
+        <div class="section-head"><h3>Podcasts &amp; media</h3><span class="muted small">{podcasts.length}</span></div>
+        <ul class="dated">
+          {podcasts.map((p) => (
+            <li>
+              <time datetime={isoDate(p.date)}>{monthYear(p.date)}</time>
+              <div>
+                <h3>{p.title}</h3>
+                <p>{p.show}{p.language && <span class="muted"> · {p.language}</span>}</p>
+                {p.description && <p class="desc">{p.description}</p>}
+                {p.links.length > 0 && <ul class="chips">{p.links.map((l) => <li><a class="chip" href={l.href} rel="noopener">{l.label}</a></li>)}</ul>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+</section>
+
+<style>
+  .desc { margin-top: 0.3rem !important; font-size: 0.9rem !important; }
+  .chips { align-items: center; }
+</style>

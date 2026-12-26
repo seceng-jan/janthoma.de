@@ -1,0 +1,817 @@
+{
+  "pid": "271/4264",
+  "fetched": "2026-12-23T08:17:07.437Z",
+  "publications": [
+    {
+      "key": "conf/acsac/PetersSTGY25",
+      "title": "Revisiting Prime+Prune+Probe: Pitfalls and Remedies",
+      "year": 2025,
+      "kind": "conference",
+      "authors": [
+        {
+          "name": "Moritz Peters",
+          "pid": "364/0110",
+          "me": false
+        },
+        {
+          "name": "Florian Stolz",
+          "pid": "272/7352",
+          "me": false
+        },
+        {
+          "name": "Jan Philipp Thoma",
+          "pid": "271/4264",
+          "me": true
+        },
+        {
+          "name": "Tim Güneysu",
+          "pid": "50/6307",
+          "me": false
+        },
+        {
+          "name": "Yuval Yarom",
+          "pid": "90/10901",
+          "me": false
+        }
+      ],
+      "bibtexType": "inproceedings",
+      "venue": "ACSAC",
+      "pages": "751-766",
+      "doi": "10.1109/ACSAC67867.2025.00066",
+      "url": "https://doi.org/10.1109/ACSAC67867.2025.00066"
+    },
+    {
+      "key": "journals/tches/SchwarzTRG25",
+      "title": "KeyVisor - A Lightweight ISA Extension for Protected Key Handles with CPU-enforced Usage Policies",
+      "year": 2025,
+      "kind": "journal",
+      "authors": [
+        {
+          "name": "Fabian Schwarz",
+          "pid": "272/7031",
+          "me": false
+        },
+        {
+          "name": "Jan Philipp Thoma",
+          "pid": "271/4264",
+          "me": true
+        },
+        {
+          "name": "Christian Rossow",
+          "pid": "08/6024",
+          "me": false
+        },
+        {
+          "name": "Tim Güneysu",
+          "pid": "50/6307",
+          "me": false
+        }
+      ],
+      "bibtexType": "article",
+      "venue": "IACR Trans. Cryptogr. Hardw. Embed. Syst.",
+      "volume": "2025",
+      "issue": "3",
+      "pages": "1-31",
+      "doi": "10.46586/TCHES.V2025.I3.1-31",
+      "url": "https://doi.org/10.46586/TCHES.V2025.I3.1-31"
+    },
+    {
+      "key": "conf/asiaccs/PetersGTLCGG24",
+      "title": "On The Effect of Replacement Policies on The Security of Randomized Cache Architectures",
+      "year": 2024,
+      "kind": "conference",
+      "authors": [
+        {
+          "name": "Moritz Peters",
+          "pid": "364/0110",
+          "me": false
+        },
+        {
+          "name": "Nicolas Gaudin",
+          "pid": "353/5420",
+          "me": false
+        },
+        {
+          "name": "Jan Philipp Thoma",
+          "pid": "271/4264",
+          "me": true
+        },
+        {
+          "name": "Vianney Lapôtre",
+          "pid": "125/2486",
+          "me": false
+        },
+        {
+          "name": "Pascal Cotret",
+          "pid": "76/9861",
+          "me": false
+        },
+        {
+          "name": "Guy Gogniat",
+          "pid": "96/7029",
+          "me": false
+        },
+        {
+          "name": "Tim Güneysu",
+          "pid": "50/6307",
+          "me": false
+        }
+      ],
+      "bibtexType": "inproceedings",
+      "venue": "AsiaCCS",
+      "doi": "10.1145/3634737.3637677",
+      "url": "https://doi.org/10.1145/3634737.3637677"
+    },
+    {
+      "key": "conf/codaspy/StaudiglTNSPGJG24",
+      "title": "NVM-Flip: Non-Volatile-Memory BitFlips on the System Level",
+      "year": 2024,
+      "kind": "conference",
+      "authors": [
+        {
+          "name": "Felix Staudigl",
+          "pid": "308/0616",
+          "me": false
+        },
+        {
+          "name": "Jan Philipp Thoma",
+          "pid": "271/4264",
+          "me": true
+        },
+        {
+          "name": "Christian Niesler",
+          "pid": "290/8354",
+          "me": false
+        },
+        {
+          "name": "Karl J. X. Sturm",
+          "pid": "275/4069",
+          "me": false
+        },
+        {
+          "name": "Rebecca Pelke",
+          "pid": "340/3898",
+          "me": false
+        },
+        {
+          "name": "Dominik Germek",
+          "pid": "152/5269",
+          "me": false
+        },
+        {
+          "name": "Jan Moritz Joseph",
+          "pid": "149/2554",
+          "me": false
+        },
+        {
+          "name": "Tim Güneysu",
+          "pid": "50/6307",
+          "me": false
+        },
+        {
+          "name": "Lucas Davi",
+          "pid": "73/7564",
+          "me": false
+        },
+        {
+          "name": "Rainer Leupers",
+          "pid": "14/6306",
+          "me": false
+        }
+      ],
+      "bibtexType": "inproceedings",
+      "venue": "SAT-CPS@CODASPY",
+      "pages": "11-20",
+      "doi": "10.1145/3643650.3658606",
+      "url": "https://doi.org/10.1145/3643650.3658606"
+    },
+    {
+      "key": "conf/date/KrauszTSFG24",
+      "title": "Three Sidekicks to Support Spectre Countermeasures",
+      "year": 2024,
+      "kind": "conference",
+      "authors": [
+        {
+          "name": "Markus Krausz",
+          "pid": "223/9577",
+          "me": false
+        },
+        {
+          "name": "Jan Philipp Thoma",
+          "pid": "271/4264",
+          "me": true
+        },
+        {
+          "name": "Florian Stolz",
+          "pid": "272/7352",
+          "me": false
+        },
+        {
+          "name": "Marc Fyrbiak",
+          "pid": "135/0314",
+          "me": false
+        },
+        {
+          "name": "Tim Güneysu",
+          "pid": "50/6307",
+          "me": false
+        }
+      ],
+      "bibtexType": "inproceedings",
+      "venue": "DATE",
+      "pages": "1-6",
+      "doi": "10.23919/DATE58400.2024.10546575",
+      "url": "https://doi.org/10.23919/DATE58400.2024.10546575"
+    },
+    {
+      "key": "conf/esorics/ThomaSG24",
+      "title": "Cips: The Cache Intrusion Prevention System",
+      "year": 2024,
+      "kind": "conference",
+      "authors": [
+        {
+          "name": "Jan Philipp Thoma",
+          "pid": "271/4264",
+          "me": true
+        },
+        {
+          "name": "Florian Stolz",
+          "pid": "272/7352",
+          "me": false
+        },
+        {
+          "name": "Tim Güneysu",
+          "pid": "50/6307",
+          "me": false
+        }
+      ],
+      "bibtexType": "inproceedings",
+      "venue": "ESORICS (4)",
+      "pages": "3-23",
+      "doi": "10.1007/978-3-031-70903-6_1",
+      "url": "https://doi.org/10.1007/978-3-031-70903-6_1"
+    },
+    {
+      "key": "journals/corr/abs-2410-01777",
+      "title": "KeyVisor - A Lightweight ISA Extension for Protected Key Handles with CPU-enforced Usage Policies",
+      "year": 2024,
+      "kind": "preprint",
+      "authors": [
+        {
+          "name": "Fabian Schwarz",
+          "pid": "272/7031",
+          "me": false
+        },
+        {
+          "name": "Jan Philipp Thoma",
+          "pid": "271/4264",
+          "me": true
+        },
+        {
+          "name": "Christian Rossow",
+          "pid": "08/6024",
+          "me": false
+        },
+        {
+          "name": "Tim Güneysu",
+          "pid": "50/6307",
+          "me": false
+        }
+      ],
+      "bibtexType": "article",
+      "venue": "CoRR",
+      "volume": "abs/2410.01777",
+      "doi": "10.48550/ARXIV.2410.01777",
+      "url": "https://doi.org/10.48550/ARXIV.2410.01777"
+    },
+    {
+      "key": "journals/tecs/ThomaHG24",
+      "title": "Agile Acceleration of Stateful Hash-based Signatures in Hardware",
+      "year": 2024,
+      "kind": "journal",
+      "authors": [
+        {
+          "name": "Jan Philipp Thoma",
+          "pid": "271/4264",
+          "me": true
+        },
+        {
+          "name": "Darius Hartlief",
+          "pid": "375/0859",
+          "me": false
+        },
+        {
+          "name": "Tim Güneysu",
+          "pid": "50/6307",
+          "me": false
+        }
+      ],
+      "bibtexType": "article",
+      "venue": "ACM Trans. Embed. Comput. Syst.",
+      "volume": "23",
+      "issue": "2",
+      "pages": "29:1-29:29",
+      "doi": "10.1145/3567426",
+      "url": "https://doi.org/10.1145/3567426"
+    },
+    {
+      "key": "phd/dnb/Thoma24",
+      "title": "Hardware designs for secure microarchitectures",
+      "year": 2024,
+      "kind": "thesis",
+      "authors": [
+        {
+          "name": "Jan Philipp Thoma",
+          "pid": "271/4264",
+          "me": true
+        }
+      ],
+      "bibtexType": "phdthesis",
+      "url": "https://hss-opus.ub.ruhr-uni-bochum.de/opus4/frontdoor/index/index/docId/10929"
+    },
+    {
+      "key": "conf/uss/CanaleGLTTU23",
+      "title": "SCARF - A Low-Latency Block Cipher for Secure Cache-Randomization",
+      "year": 2023,
+      "kind": "conference",
+      "authors": [
+        {
+          "name": "Federico Canale",
+          "pid": "296/3181",
+          "me": false
+        },
+        {
+          "name": "Tim Güneysu",
+          "pid": "50/6307",
+          "me": false
+        },
+        {
+          "name": "Gregor Leander",
+          "pid": "90/4585",
+          "me": false
+        },
+        {
+          "name": "Jan Philipp Thoma",
+          "pid": "271/4264",
+          "me": true
+        },
+        {
+          "name": "Yosuke Todo",
+          "pid": "44/10381",
+          "me": false
+        },
+        {
+          "name": "Rei Ueno",
+          "pid": "147/7755",
+          "me": false
+        }
+      ],
+      "bibtexType": "inproceedings",
+      "venue": "USENIX Security Symposium",
+      "pages": "1937-1954",
+      "url": "https://www.usenix.org/conference/usenixsecurity23/presentation/canale"
+    },
+    {
+      "key": "conf/uss/ThomaNFLMPDG23",
+      "title": "ClepsydraCache - Preventing Cache Attacks with Time-Based Evictions",
+      "year": 2023,
+      "kind": "conference",
+      "authors": [
+        {
+          "name": "Jan Philipp Thoma",
+          "pid": "271/4264",
+          "me": true
+        },
+        {
+          "name": "Christian Niesler",
+          "pid": "290/8354",
+          "me": false
+        },
+        {
+          "name": "Dominic A. Funke",
+          "pid": "194/7254",
+          "me": false
+        },
+        {
+          "name": "Gregor Leander",
+          "pid": "90/4585",
+          "me": false
+        },
+        {
+          "name": "Pierre Mayr",
+          "pid": "122/2519",
+          "me": false
+        },
+        {
+          "name": "Nils Pohl",
+          "pid": "118/7424",
+          "me": false
+        },
+        {
+          "name": "Lucas Davi",
+          "pid": "73/7564",
+          "me": false
+        },
+        {
+          "name": "Tim Güneysu",
+          "pid": "50/6307",
+          "me": false
+        }
+      ],
+      "bibtexType": "inproceedings",
+      "venue": "USENIX Security Symposium",
+      "pages": "1991-2008",
+      "url": "https://www.usenix.org/conference/usenixsecurity23/presentation/thoma"
+    },
+    {
+      "key": "journals/corr/abs-2312-06235",
+      "title": "On The Effect of Replacement Policies on The Security of Randomized Cache Architectures",
+      "year": 2023,
+      "kind": "preprint",
+      "authors": [
+        {
+          "name": "Moritz Peters",
+          "pid": "364/0110",
+          "me": false
+        },
+        {
+          "name": "Nicolas Gaudin",
+          "pid": "353/5420",
+          "me": false
+        },
+        {
+          "name": "Jan Philipp Thoma",
+          "pid": "271/4264",
+          "me": true
+        },
+        {
+          "name": "Vianney Lapôtre",
+          "pid": "125/2486",
+          "me": false
+        },
+        {
+          "name": "Pascal Cotret",
+          "pid": "76/9861",
+          "me": false
+        },
+        {
+          "name": "Guy Gogniat",
+          "pid": "96/7029",
+          "me": false
+        },
+        {
+          "name": "Tim Güneysu",
+          "pid": "50/6307",
+          "me": false
+        }
+      ],
+      "bibtexType": "article",
+      "venue": "CoRR",
+      "volume": "abs/2312.06235",
+      "doi": "10.48550/ARXIV.2312.06235",
+      "url": "https://doi.org/10.48550/ARXIV.2312.06235"
+    },
+    {
+      "key": "journals/tches/StolzTSG23",
+      "title": "Risky Translations: Securing TLBs against Timing Side Channels",
+      "year": 2023,
+      "kind": "journal",
+      "authors": [
+        {
+          "name": "Florian Stolz",
+          "pid": "272/7352",
+          "me": false
+        },
+        {
+          "name": "Jan Philipp Thoma",
+          "pid": "271/4264",
+          "me": true
+        },
+        {
+          "name": "Pascal Sasdrich",
+          "pid": "144/2489",
+          "me": false
+        },
+        {
+          "name": "Tim Güneysu",
+          "pid": "50/6307",
+          "me": false
+        }
+      ],
+      "bibtexType": "article",
+      "venue": "IACR Trans. Cryptogr. Hardw. Embed. Syst.",
+      "volume": "2023",
+      "issue": "1",
+      "pages": "1-31",
+      "doi": "10.46586/TCHES.V2023.I1.1-31",
+      "url": "https://doi.org/10.46586/TCHES.V2023.I1.1-31"
+    },
+    {
+      "key": "conf/acns/ChenGKT22",
+      "title": "Carry-Less to BIKE Faster",
+      "year": 2022,
+      "kind": "conference",
+      "authors": [
+        {
+          "name": "Ming-Shing Chen",
+          "pid": "00/7017",
+          "me": false
+        },
+        {
+          "name": "Tim Güneysu",
+          "pid": "50/6307",
+          "me": false
+        },
+        {
+          "name": "Markus Krausz",
+          "pid": "223/9577",
+          "me": false
+        },
+        {
+          "name": "Jan Philipp Thoma",
+          "pid": "271/4264",
+          "me": true
+        }
+      ],
+      "bibtexType": "inproceedings",
+      "venue": "ACNS",
+      "pages": "833-852",
+      "doi": "10.1007/978-3-031-09234-3_41",
+      "url": "https://doi.org/10.1007/978-3-031-09234-3_41"
+    },
+    {
+      "key": "conf/raid/ThomaG22",
+      "title": "Write Me and I'll Tell You Secrets - Write-After-Write Effects On Intel CPUs",
+      "year": 2022,
+      "kind": "conference",
+      "authors": [
+        {
+          "name": "Jan Philipp Thoma",
+          "pid": "271/4264",
+          "me": true
+        },
+        {
+          "name": "Tim Güneysu",
+          "pid": "50/6307",
+          "me": false
+        }
+      ],
+      "bibtexType": "inproceedings",
+      "venue": "RAID",
+      "pages": "72-85",
+      "doi": "10.1145/3545948.3545987",
+      "url": "https://doi.org/10.1145/3545948.3545987"
+    },
+    {
+      "key": "journals/corr/abs-2209-01894",
+      "title": "Write Me and I'll Tell You Secrets - Write-After-Write Effects On Intel CPUs",
+      "year": 2022,
+      "kind": "preprint",
+      "authors": [
+        {
+          "name": "Jan Philipp Thoma",
+          "pid": "271/4264",
+          "me": true
+        },
+        {
+          "name": "Tim Güneysu",
+          "pid": "50/6307",
+          "me": false
+        }
+      ],
+      "bibtexType": "article",
+      "venue": "CoRR",
+      "volume": "abs/2209.01894",
+      "doi": "10.48550/ARXIV.2209.01894",
+      "url": "https://doi.org/10.48550/ARXIV.2209.01894"
+    },
+    {
+      "key": "journals/iacr/CanaleGLTTU22",
+      "title": "SCARF: A Low-Latency Block Cipher for Secure Cache-Randomization",
+      "year": 2022,
+      "kind": "preprint",
+      "authors": [
+        {
+          "name": "Federico Canale",
+          "pid": "296/3181",
+          "me": false
+        },
+        {
+          "name": "Tim Güneysu",
+          "pid": "50/6307",
+          "me": false
+        },
+        {
+          "name": "Gregor Leander",
+          "pid": "90/4585",
+          "me": false
+        },
+        {
+          "name": "Jan Philipp Thoma",
+          "pid": "271/4264",
+          "me": true
+        },
+        {
+          "name": "Yosuke Todo",
+          "pid": "44/10381",
+          "me": false
+        },
+        {
+          "name": "Rei Ueno",
+          "pid": "147/7755",
+          "me": false
+        }
+      ],
+      "bibtexType": "article",
+      "venue": "IACR Cryptol. ePrint Arch.",
+      "volume": "2022",
+      "pages": "1228",
+      "url": "https://eprint.iacr.org/2022/1228"
+    },
+    {
+      "key": "journals/iacr/StolzTSG22",
+      "title": "Risky Translations: Securing TLBs against Timing Side Channels",
+      "year": 2022,
+      "kind": "preprint",
+      "authors": [
+        {
+          "name": "Florian Stolz",
+          "pid": "272/7352",
+          "me": false
+        },
+        {
+          "name": "Jan Philipp Thoma",
+          "pid": "271/4264",
+          "me": true
+        },
+        {
+          "name": "Pascal Sasdrich",
+          "pid": "144/2489",
+          "me": false
+        },
+        {
+          "name": "Tim Güneysu",
+          "pid": "50/6307",
+          "me": false
+        }
+      ],
+      "bibtexType": "article",
+      "venue": "IACR Cryptol. ePrint Arch.",
+      "volume": "2022",
+      "pages": "1394",
+      "url": "https://eprint.iacr.org/2022/1394"
+    },
+    {
+      "key": "conf/raid/ThomaFKGB21",
+      "title": "BasicBlocker: ISA Redesign to Make Spectre-Immune CPUs Faster",
+      "year": 2021,
+      "kind": "conference",
+      "authors": [
+        {
+          "name": "Jan Philipp Thoma",
+          "pid": "271/4264",
+          "me": true
+        },
+        {
+          "name": "Jakob Feldtkeller",
+          "pid": "271/4519",
+          "me": false
+        },
+        {
+          "name": "Markus Krausz",
+          "pid": "223/9577",
+          "me": false
+        },
+        {
+          "name": "Tim Güneysu",
+          "pid": "50/6307",
+          "me": false
+        },
+        {
+          "name": "Daniel J. Bernstein",
+          "pid": "b/DanielJBernstein",
+          "me": false
+        }
+      ],
+      "bibtexType": "inproceedings",
+      "venue": "RAID",
+      "pages": "103-118",
+      "doi": "10.1145/3471621.3471857",
+      "url": "https://doi.org/10.1145/3471621.3471857"
+    },
+    {
+      "key": "journals/corr/abs-2104-11469",
+      "title": "ClepsydraCache - Preventing Cache Attacks with Time-Based Evictions",
+      "year": 2021,
+      "kind": "preprint",
+      "authors": [
+        {
+          "name": "Jan Philipp Thoma",
+          "pid": "271/4264",
+          "me": true
+        },
+        {
+          "name": "Christian Niesler",
+          "pid": "290/8354",
+          "me": false
+        },
+        {
+          "name": "Dominic A. Funke",
+          "pid": "194/7254",
+          "me": false
+        },
+        {
+          "name": "Gregor Leander",
+          "pid": "90/4585",
+          "me": false
+        },
+        {
+          "name": "Pierre Mayr",
+          "pid": "122/2519",
+          "me": false
+        },
+        {
+          "name": "Nils Pohl",
+          "pid": "118/7424",
+          "me": false
+        },
+        {
+          "name": "Lucas Davi",
+          "pid": "73/7564",
+          "me": false
+        },
+        {
+          "name": "Tim Güneysu",
+          "pid": "50/6307",
+          "me": false
+        }
+      ],
+      "bibtexType": "article",
+      "venue": "CoRR",
+      "volume": "abs/2104.11469",
+      "doi": "10.48550/ARXIV.2104.11469",
+      "url": "https://doi.org/10.48550/ARXIV.2104.11469"
+    },
+    {
+      "key": "journals/iacr/ThomaG21",
+      "title": "A Configurable Hardware Implementation of XMSS",
+      "year": 2021,
+      "kind": "preprint",
+      "authors": [
+        {
+          "name": "Jan Philipp Thoma",
+          "pid": "271/4264",
+          "me": true
+        },
+        {
+          "name": "Tim Güneysu",
+          "pid": "50/6307",
+          "me": false
+        }
+      ],
+      "bibtexType": "article",
+      "venue": "IACR Cryptol. ePrint Arch.",
+      "volume": "2021",
+      "pages": "352",
+      "url": "https://eprint.iacr.org/2021/352"
+    },
+    {
+      "key": "journals/corr/abs-2007-15919",
+      "title": "BasicBlocker: Redesigning ISAs to Eliminate Speculative-Execution Attacks",
+      "year": 2020,
+      "kind": "preprint",
+      "authors": [
+        {
+          "name": "Jan Philipp Thoma",
+          "pid": "271/4264",
+          "me": true
+        },
+        {
+          "name": "Jakob Feldtkeller",
+          "pid": "271/4519",
+          "me": false
+        },
+        {
+          "name": "Markus Krausz",
+          "pid": "223/9577",
+          "me": false
+        },
+        {
+          "name": "Tim Güneysu",
+          "pid": "50/6307",
+          "me": false
+        },
+        {
+          "name": "Daniel J. Bernstein",
+          "pid": "b/DanielJBernstein",
+          "me": false
+        }
+      ],
+      "bibtexType": "article",
+      "venue": "CoRR",
+      "volume": "abs/2007.15919",
+      "doi": "10.48550/ARXIV.2007.15919",
+      "url": "https://doi.org/10.48550/ARXIV.2007.15919"
+    }
+  ]
+}

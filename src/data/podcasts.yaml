@@ -1,0 +1,9 @@
+# Podcast episodes and other media appearances.
+
+- id: security-insider-2023
+  title: "Using Randomness Against Side Channel Attacks"
+  date: 2023-08-23
+  show: "Security Insider Podcast – Bye bye Side Channel Attacks?"
+  language: German
+  links:
+    - { label: Listen, href: "https://www.security-insider.de/nie-wieder-spectre-meltdown-clepsydra-scarf-a-1cd8b619553e275faaff23aad18286b7/" }

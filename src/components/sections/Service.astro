@@ -1,0 +1,52 @@
+---
+import { getCollection } from 'astro:content';
+
+const ROLES = {
+  chair: 'Chair', organizer: 'Organizer', editor: 'Editorial board', pc: 'Program committee',
+  artifact: 'Artifact evaluation committee', reviewer: 'Reviewer', subreviewer: 'External reviewer', other: 'Service',
+} as const;
+const ORDER = Object.keys(ROLES);
+
+// [2019, 2020, 2021, 2024] → "2024 · 2019–2021"
+function yearRanges(years: number[]) {
+  const ys = [...new Set(years)].sort((a, b) => b - a);
+  const out: string[] = [];
+  for (let i = 0; i < ys.length; ) {
+    let j = i;
+    while (j + 1 < ys.length && ys[j + 1] === ys[j] - 1) j++;
+    out.push(j > i ? `${ys[j]}–${ys[i]}` : String(ys[i]));
+    i = j + 1;
+  }
+  return out.join(' · ');
+}
+const entries = (await getCollection('service'))
+  .map((s) => s.data)
+  .sort((a, b) => Math.max(...b.years) - Math.max(...a.years) || ORDER.indexOf(a.role) - ORDER.indexOf(b.role));
+---
+<section id="service" class="wrap block" data-section>
+  <header class="block-head">
+    <h2>Academic service</h2>
+    <p>Program committees, reviewing and other service to the research community.</p>
+  </header>
+  <ul class="svc">
+    {entries.map((s) => (
+      <li class="svc__card">
+        <span class="svc__role">{s.label ?? ROLES[s.role]}</span>
+        <h3 class="svc__venue">{s.href ? <a href={s.href} rel="noopener">{s.venue}</a> : s.venue}</h3>
+        {s.note && <p class="svc__note">{s.note}</p>}
+        <span class="svc__years">{yearRanges(s.years)}</span>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .svc { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1rem; }
+  .svc__card { display: flex; flex-direction: column; padding: 1.2rem 1.3rem 1.1rem; background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: var(--radius); }
+  .svc__role { font: 600 0.7rem/1.2 var(--sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.55rem; }
+  .svc__venue { font-size: 1.25rem; margin: 0 0 0.35rem; }
+  .svc__venue a { color: inherit; text-decoration: none; }
+  .svc__venue a:hover { color: var(--accent); }
+  .svc__note { margin: 0 0 0.9rem; color: var(--soft); font-size: 0.92rem; line-height: 1.5; }
+  .svc__years { margin-top: auto; padding-top: 0.7rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+</style>

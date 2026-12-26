@@ -1,0 +1,85 @@
+---
+import PubItem from '../PubItem.astro';
+import BibScript from '../BibScript.astro';
+import site from '../../data/site.json';
+import { getPublications, KIND_LABEL, type Kind } from '../../lib/publications';
+
+const pubs = await getPublications();
+const years = [...new Set(pubs.map((p) => p.year))];
+const kinds = (Object.keys(KIND_LABEL) as Kind[])
+  .map((k) => ({ k, n: pubs.filter((p) => p.kind === k).length }))
+  .filter((x) => x.n > 0);
+---
+<section id="publications" class="wrap block" data-section>
+    <header class="block-head">
+      <h2>Publications</h2>
+      <p>All {pubs.length} publications, newest first. The list is generated from <a href={`https://dblp.org/pid/${site.dblpPid}.html`}>dblp</a>.
+        Preprints of published papers are linked from the published version.{' '}
+        <a href="/publications.bib" download>Download all as BibTeX</a>.</p>
+    </header>
+
+    <div class="filters" data-filters>
+      <div class="chips" role="group" aria-label="Filter by type">
+        <button class="chip" type="button" data-kind="" aria-pressed="true">All <span class="n">{pubs.length}</span></button>
+        {kinds.map(({ k, n }) => <button class="chip" type="button" data-kind={k} aria-pressed="false">{KIND_LABEL[k]} <span class="n">{n}</span></button>)}
+      </div>
+      <label class="search">
+        <span class="sr-only">Search publications</span>
+        <input type="search" placeholder="Search title, author, venue…" data-search />
+      </label>
+    </div>
+
+    {years.map((y) => (
+      <section class="year" data-year-group>
+        <h3 class="year__label">{y}</h3>
+        <ol class="year__list">{pubs.filter((p) => p.year === y).map((p) => <PubItem pub={p} />)}</ol>
+      </section>
+    ))}
+    <p class="muted" data-empty hidden>No publication matches.</p>
+  <BibScript />
+</section>
+
+<script>
+  const root = document.querySelector('[data-filters]')!;
+  const input = root.querySelector<HTMLInputElement>('[data-search]')!;
+  let kind = '';
+  function apply() {
+    const terms = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    document.querySelectorAll<HTMLElement>('[data-year-group]').forEach((g) => {
+      let n = 0;
+      g.querySelectorAll<HTMLElement>('.pub').forEach((p) => {
+        const ok = (!kind || p.dataset.kind === kind) && terms.every((t) => p.dataset.search!.includes(t));
+        p.hidden = !ok;
+        if (ok) n++;
+      });
+      g.hidden = n === 0;
+      shown += n;
+    });
+    document.querySelector<HTMLElement>('[data-empty]')!.hidden = shown > 0;
+  }
+  root.querySelectorAll<HTMLButtonElement>('[data-kind]').forEach((b) =>
+    b.addEventListener('click', () => {
+      kind = b.dataset.kind!;
+      root.querySelectorAll('[data-kind]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      apply();
+    }),
+  );
+  input.addEventListener('input', apply);
+</script>
+
+<style>
+  .filters { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; padding: 0.9rem 0; margin-bottom: 1rem; border-block: 1px solid var(--line); position: sticky; top: var(--nav-h); z-index: 5; background: var(--bg); }
+  .filters .chips { margin: 0; }
+  .n { opacity: 0.65; font-variant-numeric: tabular-nums; }
+  .search input { font: inherit; font-size: 0.9rem; width: min(18rem, 80vw); padding: 0.45rem 0.8rem; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface); color: var(--ink); }
+  .search input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+  .year { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1.25rem; padding-top: 1.25rem; }
+  .year__label { font-size: 1.35rem; color: var(--muted); font-weight: 500; margin: 0; padding-top: 0.95rem; position: sticky; top: calc(var(--nav-h) + 4.5rem); align-self: start; }
+  .year__list { list-style: none; margin: 0; padding: 0; }
+  @media (max-width: 640px) {
+    .filters { position: static; }
+    .year { grid-template-columns: 1fr; gap: 0; }
+    .year__label { position: static; padding: 0; border-bottom: 1px solid var(--line-strong); padding-bottom: 0.3rem; }
+  }
+</style>

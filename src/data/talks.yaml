@@ -1,0 +1,81 @@
+# Talks. Order does not matter – the page sorts by date.
+# kind: invited | conference | workshop | seminar | keynote | panel | other
+
+- id: cheritech26-faults
+  title: "Valid, In-Bounds, and Wrong: Analysis of Fault Injection Attacks Against CHERI Capabilities"
+  date: 2026-11-13
+  event: "CHERITech'26, CHERI Alliance at electronica / SEMICON Europa"
+  location: Munich, Germany
+  kind: conference
+  links:
+    - { label: Slides, href: "https://www.cheri-alliance.org/assets/pdf/events/cheritech26/D2-2.5-Jan-Philipp-Thoma---Valid,-In-Bounds,-and-Wrong-Analysis-of-Fault-Injection-Attacks-Against-CHERI-Capabilities---CHERITech%2726.pdf" }
+    - { label: Recording, href: "https://www.youtube.com/watch?v=AeBO5WsYmV4" }
+
+- id: ches25-keyvisor
+  title: "KeyVisor – A Lightweight ISA Extension for Protected Key Handles with CPU-enforced Usage Policies"
+  date: 2025-09-16
+  event: "CHES 2025"
+  location: Kuala Lumpur, Malaysia
+  kind: conference
+  links:
+    - { label: Recording, href: "https://youtu.be/N3C2YEAz2I8?t=3004" }
+
+- id: nanosec24-reram
+  title: "A Cautionary Note about Bit Flips in ReRAM"
+  date: 2024-03-25
+  event: "2nd Workshop on Nano Security: From Nano-Electronics to Secure Systems (NanoSec'24)"
+  location: Valencia, Spain
+  kind: workshop
+  links:
+    - { label: Workshop program, href: "https://spp-nanosecurity.uni-stuttgart.de/nanosec24" }
+
+- id: usenix23-clepsydra
+  title: "ClepsydraCache – Preventing Cache Attacks with Time-Based Evictions"
+  date: 2023-08-09
+  event: "32nd USENIX Security Symposium"
+  location: Anaheim, CA, USA
+  kind: conference
+  links:
+    - { label: Recording, href: "https://www.usenix.org/conference/usenixsecurity23/presentation/thoma" }
+
+- id: usenix23-scarf
+  title: "SCARF – A Low-Latency Block Cipher for Secure Cache-Randomization"
+  date: 2023-08-09
+  event: "32nd USENIX Security Symposium"
+  location: Anaheim, CA, USA
+  kind: conference
+  links:
+    - { label: Recording, href: "https://www.usenix.org/conference/usenixsecurity23/presentation/canale" }
+
+- id: afcea23-pqc
+  title: "State of Research Post-Quantum Cryptography – Opportunities and Risks for Cybersecurity through Quantum Technology"
+  date: 2023-03-16
+  event: "AFCEA Bonn e.V. – Cybersecurity in the Age of Quantum Technology"
+  kind: invited
+  links:
+    - { label: News article (German), href: "https://www.afcea.de/news/detail-news/afcea-veranstaltung-cybersicherheit-im-zeitalter-der-quantentechnologie.html" }
+
+- id: raid22-waw
+  title: "Write Me and I'll Tell You Secrets – Write-After-Write Effects on Intel CPUs"
+  date: 2022-10-26
+  event: "25th International Symposium on Research in Attacks, Intrusions and Defenses (RAID 2022)"
+  location: Limassol, Cyprus
+  kind: conference
+  links:
+    - { label: Conference program, href: "https://raid2022.cs.ucy.ac.cy/program.html" }
+
+- id: aisec22-xmss
+  title: "Accelerating Stateful Hash-Based Signatures in Hardware"
+  date: 2022-05-23
+  event: "Fraunhofer AISEC – Workshop Post-Quantum Cryptography 2022"
+  kind: invited
+  links:
+    - { label: Invitation (German), href: "https://www.aisec.fraunhofer.de/content/dam/aisec/Dokumente/events/Einladung_Workshop-PQK_2022-05-24_low.pdf" }
+
+- id: riscv21-pqc
+  title: "Post-Quantum Cryptography on Embedded RISC-V Hardware"
+  date: 2021-01-20
+  event: "2nd Duisburg RISC-V Meetup"
+  kind: invited
+  links:
+    - { label: Recording, href: "https://www.youtube.com/watch?v=SY0bqoXg26A" }

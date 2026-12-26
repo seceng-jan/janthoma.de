@@ -1,0 +1,22 @@
+# Academic service, shown as cards, most recent first (by the latest year). Consecutive years are shown as a range (2019–2024).
+# role: pc | reviewer | subreviewer | artifact | organizer | chair | editor | other
+# label: optional, overrides the role name shown on the card (e.g. "Session chair")
+
+- id: ches-pc
+  role: pc
+  venue: "IACR CHES"
+  note: "Conference on Cryptographic Hardware and Embedded Systems"
+  years: [2026, 2027]
+
+- id: ches25-session
+  role: chair
+  label: "Session chair"
+  venue: "CHES 2025"
+  note: "Microarchitectural Security III · Kuala Lumpur"
+  years: [2025]
+
+- id: reviewing
+  role: reviewer
+  venue: "Journals & conferences"
+  note: "IEEE Transactions on Computers, ACM Computing Surveys, ICCAD, and others"
+  years: [2019, 2020, 2021, 2022, 2023, 2024]

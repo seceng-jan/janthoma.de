@@ -1,0 +1,68 @@
+---
+import site from '../data/site.json';
+const items = [
+  { id: 'about', label: 'About' },
+  { id: 'publications', label: 'Publications' },
+  { id: 'talks', label: 'Talks & Media' },
+  { id: 'service', label: 'Service' },
+];
+---
+<header class="nav">
+  <div class="wrap nav__inner">
+    <a href="/#about" class="nav__brand">{site.name}</a>
+    <nav aria-label="Sections">
+      <ul>
+        {items.map((i) => <li><a href={`/#${i.id}`} data-spy={i.id}>{i.label}</a></li>)}
+      </ul>
+    </nav>
+    <button class="nav__theme" type="button" data-theme-toggle aria-label="Switch between light and dark theme">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <path class="moon" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
+        <g class="sun"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></g>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<script>
+  document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem('theme', next);
+  });
+
+  // Highlight the nav item of the section currently under the nav bar.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-spy]')];
+  const sections = links.map((a) => document.getElementById(a.dataset.spy!)).filter((s): s is HTMLElement => !!s);
+  if (sections.length) {
+    const update = () => {
+      const line = 120; // px below the top of the viewport
+      let current = sections[0];
+      for (const s of sections) if (s.getBoundingClientRect().top <= line) current = s;
+      // at the very bottom, the last section counts even if it is short
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) current = sections[sections.length - 1];
+      links.forEach((a) => (a.dataset.spy === current.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    };
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    update();
+  }
+</script>
+
+<style>
+  .nav { position: sticky; top: 0; z-index: 20; height: var(--nav-h); background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: saturate(1.4) blur(8px); border-bottom: 1px solid var(--line); }
+  .nav__inner { display: flex; align-items: center; gap: 1.5rem; height: 100%; }
+  .nav__brand { font: 600 1.08rem/1 var(--serif); color: var(--ink); text-decoration: none; margin-right: auto; white-space: nowrap; }
+  nav ul { display: flex; gap: 1.4rem; list-style: none; margin: 0; padding: 0; }
+  nav a { color: var(--muted); font-size: 0.9rem; font-weight: 500; text-decoration: none; padding: 0.3rem 0; border-bottom: 2px solid transparent; transition: color 0.15s, border-color 0.15s; white-space: nowrap; }
+  nav a:hover { color: var(--ink); }
+  nav a[aria-current] { color: var(--ink); border-color: var(--accent); }
+  .nav__theme { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--soft); cursor: pointer; flex: none; }
+  .nav__theme:hover { color: var(--accent); border-color: var(--accent); }
+  :global([data-theme='dark']) .moon, :global([data-theme='light']) .sun { display: none; }
+  @media (max-width: 640px) {
+    .nav__inner { flex-wrap: wrap; align-content: center; gap: 0.3rem 1rem; }
+    nav { order: 3; width: 100%; overflow-x: auto; scrollbar-width: none; }
+    nav ul { gap: 1.1rem; }
+  }
+</style>

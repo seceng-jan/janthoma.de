@@ -1,0 +1,26 @@
+# Additions to the dblp data, keyed by the dblp key (see src/data/publications.json or the
+# dblp record URL: https://dblp.org/rec/<key>). Everything is optional:
+#   award: "Best Paper Award"
+#   venue: "…"          → overrides the full venue name
+#   venueShort: "…"     → overrides the short venue label (badge)
+#   preprintOf: <key>   → this preprint belongs to another (published) entry; needed when the titles differ
+#   links: [{ label: Code, href: … }]   → extra buttons (PDF, code, slides, artifact, …)
+#   hidden: true        → not listed
+#
+# Papers that are not in dblp yet: give any unique id plus title, authors, year, kind, venue, url.
+# They disappear by themselves once dblp lists a paper with the same title.
+
+- id: phd/dnb/Thoma24
+  venue: "PhD thesis, Ruhr-Universität Bochum"
+  award: "Summa cum laude"
+
+- id: journals/corr/abs-2007-15919
+  preprintOf: conf/raid/ThomaFKGB21
+
+- id: eprint-2026-3063
+  title: "Rotten CHERIs - A Comprehensive Study of Faults in CHERI RISC-V"
+  authors: [Jan Philipp Thoma, Maja Malenko, Yan Yan, Carl Shaw]
+  year: 2026
+  kind: preprint
+  venue: "IACR Cryptol. ePrint Arch."
+  url: "https://eprint.iacr.org/2026/3063"

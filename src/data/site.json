@@ -1,0 +1,79 @@
+{
+  "name": "Jan Philipp Thoma",
+  "title": "Dr.-Ing.",
+  "role": "Security Architect at Codasip",
+  "location": "Germany",
+  "email": "jan.thoma@rub.de",
+  "dblpPid": "271/4264",
+  "description": "Jan Philipp Thoma – Security Architect at Codasip. Research on microarchitectural security, transient execution attacks, secure caches and hardware for post-quantum cryptography.",
+  "interests": [
+    "Microarchitectural attacks and transient execution",
+    "Cache side channels and secure cache designs",
+    "Security extensions for RISC-V",
+    "Hardware for (post-quantum) cryptography",
+    "Security architecture and threat modeling"
+  ],
+  "links": [
+    {
+      "label": "dblp",
+      "href": "https://dblp.org/pid/271/4264.html"
+    },
+    {
+      "label": "Google Scholar",
+      "href": "https://scholar.google.com/",
+      "todo": true
+    },
+    {
+      "label": "ORCID",
+      "href": "https://orcid.org/",
+      "todo": true
+    },
+    {
+      "label": "GitHub",
+      "href": "https://github.com/",
+      "todo": true
+    },
+    {
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/",
+      "todo": true
+    }
+  ],
+  "alumniOf": "Ruhr-Universität Bochum",
+  "experience": [
+    {
+      "from": "2025",
+      "to": "today",
+      "title": "Security Architect",
+      "org": "Codasip",
+      "place": "Remote"
+    },
+    {
+      "from": "2024",
+      "to": "2025",
+      "title": "Cyber Security Architect",
+      "org": "Airbus Defence and Space",
+      "place": "Bremen"
+    },
+    {
+      "from": "2019",
+      "to": "2024",
+      "title": "Research Assistant",
+      "org": "Chair for Security Engineering, Ruhr-Universität Bochum"
+    }
+  ],
+  "education": [
+    {
+      "from": "2019",
+      "to": "2024",
+      "title": "Dr.-Ing. IT Security (summa cum laude)",
+      "org": "Ruhr-Universität Bochum"
+    },
+    {
+      "from": "2014",
+      "to": "2020",
+      "title": "B.Sc. & M.Sc. IT Security",
+      "org": "Ruhr-Universität Bochum"
+    }
+  ]
+}
