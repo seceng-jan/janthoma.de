@@ -2,7 +2,7 @@
 
 - id: n-2026-rotten-cheris
   date: 2026-11-26
-  text: "New preprint: [*Rotten CHERIs – A Comprehensive Study of Faults in CHERI RISC-V*](https://eprint.iacr.org/2026/3063), the first fault analysis of CHERI on RISC-V."
+  text: "New preprint: [*Rotten CHERIs – A Comprehensive Study of Faults in CHERI RISC-V*](https://eprint.iacr.org/2026/3063)"
 
 - id: n-2026-cheritech
   date: 2026-11-13
